@@ -29,6 +29,40 @@
         h1 { color: #333; text-align: center; margin-bottom: 10px; font-size: 2em; }
         .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 0.9em; }
 
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px 20px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
         .jd-section { margin-bottom: 20px; }
         .jd-label { display: block; margin-bottom: 8px; color: #333; font-weight: bold; font-size: 0.95em; }
 
@@ -85,6 +119,82 @@
         .download-btn { background: #4caf50; margin-top: 15px; }
         .error { margin-top: 20px; padding: 15px; background: #ffebee; border-radius: 10px; color: #c62828; display: none; }
         .error.show { display: block; }
+
+        /* Chat Styles */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            padding: 12px 16px;
+            border-radius: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+            line-height: 1.5;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .message.ai {
+            align-self: flex-start;
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.95em;
+            resize: none;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .chat-send-btn {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .chat-send-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
     </style>
 </head>
 <body>
@@ -92,40 +202,76 @@
         <h1>📄 AI Resume Optimizer</h1>
         <p class="subtitle">Bridge the gap between your resume and the job</p>
 
-        <div class="jd-section">
-            <label class="jd-label">1. Paste Job Description</label>
-            <textarea id="jobDesc" placeholder="Paste the job requirements here..."></textarea>
+        <div class="tabs">
+            <button class="tab active" data-tab="resume">Resume Optimizer</button>
+            <button class="tab" data-tab="chat">AI Chat</button>
         </div>
 
-        <label class="jd-label">2. Upload Resume</label>
-        <div class="upload-area" id="uploadArea">
-            <div style="font-size: 40px; color: #667eea; margin-bottom: 10px;">📤</div>
-            <div id="uploadText">Click to upload or drag & drop</div>
-            <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt">
+        <!-- Resume Tab -->
+        <div class="tab-content active" id="resumeTab">
+            <div class="jd-section">
+                <label class="jd-label">1. Paste Job Description</label>
+                <textarea id="jobDesc" placeholder="Paste the job requirements here..."></textarea>
+            </div>
+
+            <label class="jd-label">2. Upload Resume</label>
+            <div class="upload-area" id="uploadArea">
+                <div style="font-size: 40px; color: #667eea; margin-bottom: 10px;">📤</div>
+                <div id="uploadText">Click to upload or drag & drop</div>
+                <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt">
+            </div>
+
+            <div class="file-info" id="fileInfo">
+                <div id="fileName" style="font-weight: bold;"></div>
+                <div id="fileSize" style="font-size: 0.8em; color: #666;"></div>
+            </div>
+
+            <button class="btn" id="uploadBtn" disabled>Analyze & Optimize</button>
+
+            <div class="progress" id="progress">
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+                <div style="text-align: center; margin-top:10px; color:#666; font-size: 0.9em;">AI is comparing your skills to the job requirements...</div>
+            </div>
+
+            <div class="error" id="error"></div>
+
+            <div class="result" id="result">
+                <div class="result-title">✨ AI Optimization Report</div>
+                <div class="result-data" id="resultData"></div>
+                <button class="btn download-btn" id="downloadBtn">Download Professional Template</button>
+            </div>
         </div>
 
-        <div class="file-info" id="fileInfo">
-            <div id="fileName" style="font-weight: bold;"></div>
-            <div id="fileSize" style="font-size: 0.8em; color: #666;"></div>
-        </div>
-
-        <button class="btn" id="uploadBtn" disabled>Analyze & Optimize</button>
-
-        <div class="progress" id="progress">
-            <div class="progress-bar"><div class="progress-fill"></div></div>
-            <div style="text-align: center; margin-top:10px; color:#666; font-size: 0.9em;">AI is comparing your skills to the job requirements...</div>
-        </div>
-
-        <div class="error" id="error"></div>
-
-        <div class="result" id="result">
-            <div class="result-title">✨ AI Optimization Report</div>
-            <div class="result-data" id="resultData"></div>
-            <button class="btn download-btn" id="downloadBtn">Download Professional Template</button>
+        <!-- Chat Tab -->
+        <div class="tab-content" id="chatTab">
+            <div class="chat-container">
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input-container">
+                    <textarea class="chat-input" id="chatInput" placeholder="Type your question here..." rows="2"></textarea>
+                    <button class="chat-send-btn" id="chatSendBtn">Send</button>
+                </div>
+            </div>
         </div>
     </div>
 
     <script>
+        // Tab switching
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.getAttribute('data-tab');
+                
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(tc => tc.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(targetTab + 'Tab').classList.add('active');
+            });
+        });
+
+        // Resume optimization code
         const uploadArea = document.getElementById('uploadArea');
         const fileInput = document.getElementById('fileInput');
         const uploadBtn = document.getElementById('uploadBtn');
@@ -217,6 +363,64 @@
                 window.location.href = `/api/download/${outputFileName}`;
             }
         };
+
+        // Chat functionality
+        const chatMessages = document.getElementById('chatMessages');
+        const chatInput = document.getElementById('chatInput');
+        const chatSendBtn = document.getElementById('chatSendBtn');
+        let conversationHistory = [];
+
+        function addMessage(content, isUser) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+            messageDiv.textContent = content;
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        chatSendBtn.onclick = async () => {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            addMessage(message, true);
+            conversationHistory.push({ role: 'user', content: message });
+            chatInput.value = '';
+            chatSendBtn.disabled = true;
+
+            try {
+                const response = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        history: conversationHistory.slice(0, -1)
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    const aiResponse = data.response || '';
+                    addMessage(aiResponse, false);
+                    conversationHistory.push({ role: 'assistant', content: aiResponse });
+                } else {
+                    addMessage('Error: ' + (data.error || 'Request failed'), false);
+                }
+            } catch (err) {
+                addMessage('Network error: ' + err.message, false);
+            } finally {
+                chatSendBtn.disabled = false;
+            }
+        };
+
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                chatSendBtn.click();
+            }
+        });
     </script>
 </body>
 </html>

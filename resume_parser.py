@@ -82,7 +82,7 @@ class ResumeParser:
         if emails:
             info['email'] = emails[0]
         
-        # Extract phone (supports English and Chinese formats)
+        # Extract phone
         phone_patterns = [
             r'\+?[\d\s\-\(\)]{10,}',  # General format
             r'1?\s*\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}',  # English format
@@ -127,7 +127,6 @@ class ResumeParser:
     def _extract_education(self):
         """Extract education background"""
         education = []
-        # Support English and Chinese keywords
         education_keywords = [
             'education', 'university', 'college', 'degree', 'bachelor', 'master', 'phd', 'diploma', 'school',
             '教育', '学历', '教育背景', '教育经历', '大学', '学院', '学校', '毕业', '学位', '本科', '硕士', '博士', '学士'
@@ -150,7 +149,7 @@ class ResumeParser:
                     'description': ''
                 }
             elif current_edu:
-                # Extract degree (supports English and Chinese)
+                # Extract degree
                 degree_patterns = [
                     'bachelor', 'master', 'phd', 'doctor', 'associate', 'diploma',
                     '本科', '学士', '硕士', '博士', '专科', '研究生', '博士研究生', '硕士研究生'
@@ -174,7 +173,6 @@ class ResumeParser:
     def _extract_work_experience(self):
         """Extract work experience"""
         experience = []
-        # Support English and Chinese keywords
         work_keywords = [
             'experience', 'employment', 'work', 'position', 'job', 'career', 'company',
             '工作', '工作经历', '工作经验', '工作履历', '职业经历', '任职', '就职', '公司', '职位', '岗位'
@@ -229,7 +227,6 @@ class ResumeParser:
     def _extract_skills(self):
         """Extract skills"""
         skills = []
-        # Support English and Chinese keywords
         skill_keywords = [
             'skill', 'technical', 'proficiency', 'expertise', 'competence',
             '技能', '专业技能', '技术技能', '能力', '专长', '技术', '掌握', '熟悉', '精通'
@@ -271,7 +268,6 @@ class ResumeParser:
     def _extract_projects(self):
         """Extract project experience"""
         projects = []
-        # Support English and Chinese keywords
         project_keywords = [
             'project', 'portfolio', 'development',
             '项目', '项目经验', '项目经历', '作品', '开发', '项目作品'
@@ -306,7 +302,6 @@ class ResumeParser:
     def _extract_certifications(self):
         """Extract certifications"""
         certifications = []
-        # Support English and Chinese keywords
         cert_keywords = [
             'certification', 'certificate', 'certified', 'license',
             '证书', '认证', '资格证', '资质', '执照', '资格认证'
@@ -333,7 +328,6 @@ class ResumeParser:
     def _extract_languages(self):
         """Extract language skills"""
         languages = []
-        # Support English and Chinese keywords
         language_keywords = [
             'language', 'languages', 'english', 'chinese', 'spanish', 'french', 'german',
             '语言', '语言能力', '外语', '英语', '中文', '普通话', '粤语'
@@ -361,7 +355,6 @@ class ResumeParser:
     def _extract_awards(self):
         """Extract awards and honors"""
         awards = []
-        # Support English and Chinese keywords
         award_keywords = [
             'award', 'honor', 'achievement', 'recognition', 'prize',
             '奖项', '荣誉', '奖励', '获奖', '成就', '表彰', '嘉奖'
@@ -385,7 +378,6 @@ class ResumeParser:
     
     def _extract_summary(self):
         """Extract personal summary/objective"""
-        # Support English and Chinese keywords
         summary_keywords = [
             'summary', 'objective', 'profile', 'about', 'introduction',
             '简介', '个人简介', '自我评价', '个人介绍', '概述', '个人概述', '职业目标'

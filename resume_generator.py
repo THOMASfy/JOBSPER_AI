@@ -75,17 +75,15 @@ class ResumeGenerator:
     
     def _setup_document_style(self, doc):
         """Setup document style"""
-        # Set default font (supports English and Chinese)
         style = doc.styles['Normal']
         font = style.font
-        # Use Chinese-compatible fonts, prefer Microsoft YaHei, fallback to SimSun
         try:
-            font.name = 'Microsoft YaHei'  # Microsoft YaHei
+            font.name = 'Microsoft YaHei'
         except:
             try:
-                font.name = 'SimHei'  # SimHei (Bold)
+                font.name = 'SimHei'
             except:
-                font.name = 'SimSun'  # SimSun (Song)
+                font.name = 'SimSun'
         font.size = Pt(11)
     
     def _add_personal_info(self, doc, personal_info):
