@@ -3,355 +3,827 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Resume Optimizer</title>
+    <title>Jobsper AI</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow-x: hidden;
+}
 
-        .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            max-width: 650px;
-            width: 100%;
-            padding: 40px;
-        }
+    /* Intro Page Styles */
+    .intro-page {
+        min-height: 100vh;
+        background: #1D49A6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        animation: fadeIn 0.6s ease-in;
+    }
 
-        h1 { color: #333; text-align: center; margin-bottom: 10px; font-size: 2em; }
-        .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 0.9em; }
+    .intro-content {
+        text-align: center;
+        max-width: 800px;
+    }
 
-        /* Tab Navigation */
-        .tabs {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #e0e0e0;
-        }
+    .intro-icon {
+        display: inline-block;
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 24px;
+        backdrop-filter: blur(10px);
+        margin-bottom: 30px;
+        animation: float 3s ease-in-out infinite;
+    }
 
-        .tab {
-            flex: 1;
-            padding: 12px 20px;
-            background: transparent;
-            border: none;
-            border-bottom: 3px solid transparent;
-            cursor: pointer;
-            font-size: 1em;
-            font-weight: bold;
-            color: #666;
-            transition: all 0.3s ease;
-        }
+    .intro-icon svg {
+        width: 70px;
+        height: 70px;
+        stroke: white;
+        fill: none;
+        stroke-width: 2;
+    }
 
-        .tab.active {
-            color: #667eea;
-            border-bottom-color: #667eea;
-        }
+    .company-name {
+        font-size: clamp(2rem, 10vw, 5rem);
+        font-weight: 700;
+        color: white;
+        margin-bottom: 30px;
+        letter-spacing: -1px;
+    }
 
-        .tab-content {
-            display: none;
-        }
+    .intro-description {
+        font-size: clamp(1.1rem, 2vw, 1.4rem);
+        color: rgba(255, 255, 255, 0.95);
+        line-height: 1.7;
+        margin-bottom: 50px;
+        font-weight: 300;
+    }
 
-        .tab-content.active {
-            display: block;
-        }
+    .get-started-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 48px;
+        background: white;
+        color: #1D49A6;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+    }
 
-        .jd-section { margin-bottom: 20px; }
-        .jd-label { display: block; margin-bottom: 8px; color: #333; font-weight: bold; font-size: 0.95em; }
+    .get-started-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    }
 
-        #jobDesc {
-            width: 100%; height: 120px; border: 2px solid #e0e0e0; border-radius: 10px;
-            padding: 12px; font-family: inherit; resize: vertical; transition: border-color 0.3s;
-        }
-        #jobDesc:focus { outline: none; border-color: #667eea; }
+    .get-started-btn svg {
+        width: 20px;
+        height: 20px;
+        transition: transform 0.3s ease;
+    }
 
-        .upload-area {
-            border: 3px dashed #667eea; border-radius: 15px; padding: 30px;
-            text-align: center; background: #f8f9ff; transition: all 0.3s ease; cursor: pointer; margin-bottom: 20px;
-        }
-        .upload-area:hover { border-color: #764ba2; background: #f0f2ff; }
-        #fileInput { display: none; }
+    .get-started-btn:hover svg {
+        transform: translateX(4px);
+    }
 
-        .file-info { margin-bottom: 20px; padding: 15px; background: #e8f5e9; border-radius: 10px; display: none; }
-        .file-info.show { display: block; }
+    /* Main App Styles */
+    .main-app {
+        display: none;
+        min-height: 125vh;
+        background: linear-gradient(135deg,#F2F0DE 0%, #EDF1F6 40%, #BAD6EB 100%);
+        padding: 0;
+    }
 
-        .btn {
-            width: 100%; padding: 15px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white; border: none; border-radius: 10px; font-size: 1.1em; font-weight: bold; cursor: pointer; transition: all 0.3s ease;
-        }
-        .btn:disabled { background: #ccc; cursor: not-allowed; }
+    /* Navigation Bar */
+    .navbar {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(20px);
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
 
-        .progress { margin-top: 20px; display: none; }
-        .progress.show { display: block; }
-        .progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 10px; overflow: hidden; }
-        .progress-fill { height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); width: 100%; animation: loading 2s infinite; }
+    .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #1D49A6;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
 
-        @keyframes loading { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    .logo svg {
+        width: 28px;
+        height: 28px;
+        stroke: white;
+        fill: none;
+        stroke-width: 2;
+    }
 
-        .result { margin-top: 30px; padding: 20px; background: #f1f3f9; border-radius: 10px; display: none; }
-        .result.show { display: block; }
-        .result-title { color: #333; font-weight: bold; margin-bottom: 15px; font-size: 1.2em; }
+    .nav-tabs {
+        display: flex;
+        gap: 8px;
+        background: rgba(255, 255, 255, 0.5);
+        padding: 6px;
+        border-radius: 12px;
+    }
 
-        /* CHANGED: Result Data Styling */
-        .result-data {
-            background: white; padding: 20px; border-radius: 8px; border-left: 5px solid #667eea;
-            max-height: 500px; overflow-y: auto; line-height: 1.6; color: #444; font-size: 0.95em;
-            white-space: pre-wrap; /* Keeps line breaks from AI */
-        }
+    .nav-tab {
+        padding: 12px 28px;
+        background: transparent;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: #6b7280;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .nav-tab:hover {
+        color: #1D49A6;
+    }
+
+    .nav-tab.active {
+        background: white;
+        color: #1D49A6;
+        box-shadow: 0 2px 8px rgba(29, 73, 166, 0.1);
+    }
+
+    /* Main Content Area */
+    .main-content {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 0 30px;
+    }
+
+    .content-card {
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(30px);
+        border-radius: 24px;
+        padding: 50px;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+    }
+
+    .page-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #1f2937;
+        margin-bottom: 12px;
+    }
+
+    .page-subtitle {
+        font-size: 1.05rem;
+        color: #6b7280;
+        margin-bottom: 40px;
+        font-weight: 400;
+    }
+
+    .tab-content {
+        display: none;
+    }
+
+    .tab-content.active {
+        display: block;
+        animation: fadeIn 0.4s ease;
+    }
+
+    /* Form Elements */
+    .input-group {
+        margin-bottom: 32px;
+    }
+
+    .input-label {
+        display: block;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 10px;
+    }
+
+    textarea {
+        width: 100%;
+        height: 160px;
+        padding: 18px;
+        border: 2px solid rgba(209, 213, 219, 0.6);
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        font-size: 0.95rem;
+        font-family: inherit;
+        resize: none;
+        transition: all 0.3s ease;
+    }
+
+    textarea:focus {
+        outline: none;
+        border-color: #1D49A6;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(29, 73, 166, 0.1);
+    }
+
+    textarea::placeholder {
+        color: #9ca3af;
+    }
+
+    /* Upload Area */
+    .upload-area {
+        position: relative;
+        border: 2px dashed rgba(29, 73, 166, 0.3);
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 50px 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .upload-area:hover {
+        border-color: #1D49A6;
+        background: rgba(255, 255, 255, 0.7);
+    }
+
+    .upload-area input[type="file"] {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .upload-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        background: #1D49A6;
+        border-radius: 16px;
+        margin-bottom: 20px;
+        transition: transform 0.3s ease;
+    }
+
+    .upload-area:hover .upload-icon {
+        transform: scale(1.05);
+    }
+
+    .upload-icon svg {
+        width: 32px;
+        height: 32px;
+        stroke: white;
+        fill: none;
+        stroke-width: 2;
+    }
+
+    .upload-text {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 6px;
+    }
+
+    .upload-subtext {
+        font-size: 0.9rem;
+        color: #6b7280;
+    }
+
+    /* Uploaded File Display */
+    .uploaded-file {
+        display: none;
+        background: rgba(236, 253, 245, 0.8);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(134, 239, 172, 0.6);
+        border-radius: 16px;
+        padding: 18px 22px;
+        margin-top: 16px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .file-info {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .file-icon {
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #10b981;
+        border-radius: 10px;
+    }
+
+    .file-icon svg {
+        width: 22px;
+        height: 22px;
+        stroke: white;
+        fill: none;
+        stroke-width: 2;
+    }
+
+    .file-details h4 {
+        font-size: 0.95rem;
+        color: #1f2937;
+        margin-bottom: 4px;
+    }
+
+    .file-details p {
+        font-size: 0.85rem;
+        color: #6b7280;
+    }
+
+    .remove-btn {
+        background: none;
+        border: none;
+        color: #ef4444;
+        font-weight: 500;
+        cursor: pointer;
+        padding: 8px 16px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+
+    .remove-btn:hover {
+        background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Primary Button */
+    .primary-btn {
+        width: 100%;
+        padding: 18px;
+        background: #1D49A6;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(29, 73, 166, 0.25);
+    }
+
+    .primary-btn:hover {
+        background: #163a85;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(29, 73, 166, 0.35);
+    }
+
+    .primary-btn:disabled { background: #ccc; cursor: not-allowed; }
+
+.progress { margin-top: 20px; display: none; }
+.progress.show { display: block; }
+.progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 10px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); width: 100%; animation: loading 2s infinite; }
+
+@keyframes loading { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+
+.result { margin-top: 30px; padding: 20px; background: #f1f3f9; border-radius: 10px; display: none; }
         
-        /* This makes the headers bold and colored */
-        .result-data b {
-            color: #764ba2;
-            display: block;
-            margin-top: 15px;
-            font-size: 1.05em;
-            border-bottom: 1px solid #eee;
-            padding-bottom: 4px;
+.result.show { display: block; }
+        
+.result-title { color: #333; font-weight: bold; margin-bottom: 15px; font-size: 1.2em; }
+
+/* CHANGED: Result Data Styling */
+        
+.result-data {
+    background: white; padding: 20px; border-radius: 8px; border-left: 5px solid #667eea;
+    max-height: 500px; overflow-y: auto; line-height: 1.6; color: #444; font-size: 0.95em;
+    white-space: pre-wrap; /* Keeps line breaks from AI */
+}
+
+
+/* This makes the headers bold and colored */
+.result-data b {
+    color: #764ba2;
+    display: block;
+    margin-top: 15px;
+    font-size: 1.05em;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 4px;
+}
+
+.download-btn { background: #4caf50; margin-top: 15px; }
+        
+.error { margin-top: 20px; padding: 15px; background: #ffebee; border-radius: 10px; color: #c62828; display: none; }
+
+.error.show { display: block; }
+
+    /* Chat Area */
+    .chat-messages {
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(209, 213, 219, 0.4);
+        border-radius: 16px;
+        padding: 40px;
+        min-height: 350px;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .chat-placeholder {
+        text-align: center;
+        color: #9ca3af;
+        font-size: 1rem;
+    }
+
+    .chat-input-container {
+        display: flex;
+        gap: 12px;
+    }
+
+    .chat-input {
+        flex: 1;
+        padding: 16px 20px;
+        border: 2px solid rgba(209, 213, 219, 0.6);
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(10px);
+        border-radius: 12px;
+        font-size: 0.95rem;
+        font-family: inherit;
+        transition: all 0.3s ease;
+    }
+
+    .chat-input:focus {
+        outline: none;
+        border-color: #1D49A6;
+        background: white;
+        box-shadow: 0 0 0 3px rgba(29, 73, 166, 0.1);
+    }
+
+    .chat-input::placeholder {
+        color: #9ca3af;
+    }
+
+    .send-btn {
+        padding: 16px 32px;
+        background: #1D49A6;
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(29, 73, 166, 0.25);
+    }
+
+    .send-btn:hover {
+        background: #163a85;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(29, 73, 166, 0.35);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
         }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
 
-        .download-btn { background: #4caf50; margin-top: 15px; }
-        .error { margin-top: 20px; padding: 15px; background: #ffebee; border-radius: 10px; color: #c62828; display: none; }
-        .error.show { display: block; }
+    @keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+        50% {
+            transform: translateY(-8px);
+        }
+    }
 
-        /* Chat Styles */
-        .chat-container {
-            display: flex;
+    /* Responsive */
+    @media (max-width: 768px) {
+        .navbar {
+            padding: 16px 20px;
             flex-direction: column;
-            height: 600px;
+            gap: 16px;
         }
 
-        .chat-messages {
-            flex: 1;
-            overflow-y: auto;
-            padding: 20px;
-            background: #f8f9ff;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
+        .nav-tabs {
+            width: 100%;
+            justify-content: center;
         }
 
-        .message {
-            padding: 12px 16px;
-            border-radius: 10px;
-            max-width: 80%;
-            word-wrap: break-word;
-            line-height: 1.5;
+        .nav-tab {
+            padding: 10px 20px;
+            font-size: 0.9rem;
         }
 
-        .message.user {
-            align-self: flex-end;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
+        .main-content {
+            margin: 30px auto;
+            padding: 0 20px;
         }
 
-        .message.ai {
-            align-self: flex-start;
-            background: white;
-            color: #333;
-            border: 1px solid #e0e0e0;
+        .content-card {
+            padding: 30px 24px;
+        }
+
+        .page-title {
+            font-size: 1.6rem;
         }
 
         .chat-input-container {
-            display: flex;
-            gap: 10px;
+            flex-direction: column;
         }
 
-        .chat-input {
-            flex: 1;
-            padding: 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            font-family: inherit;
-            font-size: 0.95em;
-            resize: none;
+        .send-btn {
+            width: 100%;
         }
-
-        .chat-input:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
-        .chat-send-btn {
-            padding: 12px 24px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .chat-send-btn:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-        }
+    }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>📄 AI Resume Optimizer</h1>
-        <p class="subtitle">Bridge the gap between your resume and the job</p>
+    <!-- Intro Page -->
+    <div class="intro-page" id="introPage">
+        <div class="intro-content">
+        <h1 class="company-name">Jobsper AI</h1>
+        <p class="intro-description">
+            Transform your career journey with AI-powered resume optimization. 
+            Bridge the gap between your experience and your dream job.
+        </p>
+        
+        <button class="get-started-btn" onclick="startApp()">
+            Get Started
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+        </button>
+    </div>
+</div>
 
-        <div class="tabs">
-            <button class="tab active" data-tab="resume">Resume Optimizer</button>
-            <button class="tab" data-tab="chat">AI Chat</button>
+<!-- Main App -->
+<div class="main-app" id="mainApp">
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">
+            Jobsper AI
         </div>
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="switchTab('optimizer')">Resume Optimizer</button>
+            <button class="nav-tab" onclick="switchTab('chat')">AI Chat</button>
+        </div>
+    </nav>
 
-        <!-- Resume Tab -->
-        <div class="tab-content active" id="resumeTab">
-            <div class="jd-section">
-                <label class="jd-label">1. Paste Job Description</label>
-                <textarea id="jobDesc" placeholder="Paste the job requirements here..."></textarea>
-            </div>
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Optimizer Tab -->
+        <div class="tab-content active" id="optimizerContent">
+            <div class="content-card">
+                <h2 class="page-title">Optimize Your Resume</h2>
+                <p class="page-subtitle">Match your resume with your dream job in seconds</p>
 
-            <label class="jd-label">2. Upload Resume</label>
-            <div class="upload-area" id="uploadArea">
-                <div style="font-size: 40px; color: #667eea; margin-bottom: 10px;">📤</div>
-                <div id="uploadText">Click to upload or drag & drop</div>
-                <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt">
-            </div>
+                <!-- Job Description -->
+                <div class="input-group">
+                    <label class="input-label">Job Description</label>
+                    <textarea placeholder="Paste the job requirements here..." id="jobDescription"></textarea>
+                </div>
 
-            <div class="file-info" id="fileInfo">
-                <div id="fileName" style="font-weight: bold;"></div>
-                <div id="fileSize" style="font-size: 0.8em; color: #666;"></div>
-            </div>
+                <!-- Upload Resume -->
+                <div class="input-group">
+                    <label class="input-label">Your Resume</label>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="fileInput" accept=".pdf,.doc,.docx,.txt">
+                        <div class="upload-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="17 8 12 3 7 8"></polyline>
+                                <line x1="12" y1="3" x2="12" y2="15"></line>
+                            </svg>
+                        </div>
+                        <p class="upload-text" id="uploadText" >Click to upload or drag & drop</p>
+                        <p class="upload-subtext">PDF, DOC, or DOCX (max 10MB)</p>
+                    </div>
 
-            <button class="btn" id="uploadBtn" disabled>Analyze & Optimize</button>
+                    <div class="uploaded-file" id="uploadedFile">
+                        <div class="file-info">
+                            <div class="file-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                    <polyline points="14 2 14 8 20 8"></polyline>
+                                </svg>
+                            </div>
+                            <div class="file-details">
+                                <h4 id="fileName"></h4>
+                                <p id="fileSize"></p>
+                            </div>
+                        </div>
+                        <button class="remove-btn" onclick="removeFile()">Remove</button>
+                    </div>
 
-            <div class="progress" id="progress">
-                <div class="progress-bar"><div class="progress-fill"></div></div>
-                <div style="text-align: center; margin-top:10px; color:#666; font-size: 0.9em;">AI is comparing your skills to the job requirements...</div>
-            </div>
+                    <div class="progress" id="progress">
+                        <div class="progress-bar"><div class="progress-fill"></div></div>
+                        <div style="text-align: center; margin-top:10px; color:#666; font-size: 0.9em;">AI is comparing your skills to the job requirements...</div>
+                    </div>
 
-            <div class="error" id="error"></div>
+                    <div class="error" id="error"></div>
 
-            <div class="result" id="result">
-                <div class="result-title">✨ AI Optimization Report</div>
-                <div class="result-data" id="resultData"></div>
-                <button class="btn download-btn" id="downloadBtn">Download Professional Template</button>
+                    <div class="result" id="result">
+                        <div class="result-title">AI Optimization Report</div>
+                        <div class="result-data" id="resultData"></div>
+                        <button class="btn download-btn" id="downloadBtn">Download Professional Template</button>
+                    </div>
+                </div>
+
+                <!-- Analyze Button -->
+                <button class="primary-btn" id="uploadBtn" disabled>Analyze & Optimize</button>
             </div>
         </div>
 
         <!-- Chat Tab -->
-        <div class="tab-content" id="chatTab">
-            <div class="chat-container">
-                <div class="chat-messages" id="chatMessages"></div>
+        <div class="tab-content" id="chatContent">
+            <div class="content-card">
+                <h2 class="page-title">AI Assistant</h2>
+                <p class="page-subtitle">Get personalized career advice and tips</p>
+
+                <div class="chat-messages" id="chatMessages" >
+                    <p class="chat-placeholder">Start a conversation with our AI assistant...</p>
+                </div>
+                
                 <div class="chat-input-container">
-                    <textarea class="chat-input" id="chatInput" placeholder="Type your question here..." rows="2"></textarea>
-                    <button class="chat-send-btn" id="chatSendBtn">Send</button>
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Type your question here...">
+                    <button class="send-btn" id="chatSendBtn" >Send</button>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <script>
-        // Tab switching
-        const tabs = document.querySelectorAll('.tab');
-        const tabContents = document.querySelectorAll('.tab-content');
+<script>
+    // Start app - transition from intro to main
+    function startApp() {
+        document.getElementById('introPage').style.display = 'none';
+        document.getElementById('mainApp').style.display = 'block';
+    }
+
+    // Switch tabs
+    function switchTab(tabName) {
+        // Update nav tab buttons
+        const navTabs = document.querySelectorAll('.nav-tab');
+        navTabs.forEach(tab => tab.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Update tab content
+        const contents = document.querySelectorAll('.tab-content');
+        contents.forEach(content => content.classList.remove('active'));
         
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                const targetTab = tab.getAttribute('data-tab');
-                
-                tabs.forEach(t => t.classList.remove('active'));
-                tabContents.forEach(tc => tc.classList.remove('active'));
-                
-                tab.classList.add('active');
-                document.getElementById(targetTab + 'Tab').classList.add('active');
-            });
-        });
+        if (tabName === 'optimizer') {
+            document.getElementById('optimizerContent').classList.add('active');
+        } else {
+            document.getElementById('chatContent').classList.add('active');
+        }
+    }
 
-        // Resume optimization code
-        const uploadArea = document.getElementById('uploadArea');
-        const fileInput = document.getElementById('fileInput');
-        const uploadBtn = document.getElementById('uploadBtn');
-        const fileInfo = document.getElementById('fileInfo');
-        const fileName = document.getElementById('fileName');
-        const fileSize = document.getElementById('fileSize');
-        const progress = document.getElementById('progress');
-        const result = document.getElementById('result');
-        const resultData = document.getElementById('resultData');
-        const downloadBtn = document.getElementById('downloadBtn');
-        const error = document.getElementById('error');
-        const jobDescInput = document.getElementById('jobDesc');
+    // Handle file upload
+    const uploadArea = document.getElementById('uploadArea');
+    const fileInput = document.getElementById('fileInput');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const fileInfo = document.getElementById('fileInfo');
+    const fileName = document.getElementById('fileName');
+    const fileSize = document.getElementById('fileSize');
+    const progress = document.getElementById('progress');
+    const result = document.getElementById('result');
+    const resultData = document.getElementById('resultData');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const error = document.getElementById('error');
+    const jobDescInput = document.getElementById('jobDescription');
 
-        let selectedFile = null;
-        let outputFileName = null;
+    let selectedFile = null;
+    let outputFileName = null;
 
-        uploadArea.onclick = () => fileInput.click();
+    uploadArea.onclick = () => fileInput.click();
 
-        fileInput.onchange = (e) => {
-            const file = e.target.files[0];
-            if (file) {
-                selectedFile = file;
-                fileName.textContent = file.name;
-                fileSize.textContent = (file.size / 1024).toFixed(2) + " KB";
-                fileInfo.classList.add('show');
-                uploadBtn.disabled = false;
-            }
-        };
+    fileInput.onchange = (e) => {
+        const file = event.target.files[0];
+        if (file) {
+            displayUploadedFile(file);
+            selectedFile = file;
+            uploadBtn.disabled = false;
+        }
+    }
 
-        uploadBtn.onclick = async () => {
-            if (!selectedFile) return;
+    // Display uploaded file
+    function displayUploadedFile(file) {
+        document.getElementById('fileName').textContent = file.name;
+        document.getElementById('fileSize').textContent = (file.size / 1024).toFixed(2) + ' KB';
+        document.getElementById('uploadedFile').style.display = 'flex';
+        document.getElementById('uploadArea').style.display = 'none';
+    }
 
-            const formData = new FormData();
-            formData.append('file', selectedFile);
-            formData.append('job_description', jobDescInput.value);
+    // Remove file
+    function removeFile() {
+        document.getElementById('fileInput').value = '';
+        document.getElementById('uploadedFile').style.display = 'none';
+        document.getElementById('uploadArea').style.display = 'block';
+        selectedFile = null;
+    }
 
-            uploadBtn.disabled = true;
-            progress.classList.add('show');
-            result.classList.remove('show');
-            error.classList.remove('show');
+    // Drag and drop functionality
 
-            try {
-                const response = await fetch('/api/upload', {
-                    method: 'POST',
-                    body: formData
-                });
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = '#1D49A6';
+        uploadArea.style.background = 'rgba(255, 255, 255, 0.7)';
+    });
 
-                const data = await response.json();
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.style.borderColor = 'rgba(29, 73, 166, 0.3)';
+        uploadArea.style.background = 'rgba(255, 255, 255, 0.5)';
+    });
 
-                if (response.ok) {
-    let rawText = data.llm_analysis || "";
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = 'rgba(29, 73, 166, 0.3)';
+        uploadArea.style.background = 'rgba(255, 255, 255, 0.5)';
+        
+        const file = e.dataTransfer.files[0];
+        if (file) {
+            displayUploadedFile(file);
+        }
+    });
 
-    // 1. Remove bracketed citations like [1][2]
-    let clean = rawText.replace(/\[\d+\]/g, '');
-
-    // 2. Remove leading/trailing dashes or stars that act as empty bullets
-    // This looks for a dash at the start of a line that has nothing after it
-    clean = clean.replace(/^\s*[-*]\s*$/gm, '');
-
-    // 3. Convert **Text** to <b>Text</b>
-    clean = clean.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
-
-    // 4. Clean up excessive newlines (more than two in a row)
-    clean = clean.replace(/\n{3,}/g, '\n\n').trim();
-
-    // 5. Inject into the div
-    resultData.innerHTML = clean;
     
-    outputFileName = data.output_file;
-    result.classList.add('show');
-} else {
-                    showError(data.error || 'Processing error');
-                }
-            } catch (err) {
-                showError('Network error: ' + err.message);
-            } finally {
-                progress.classList.remove('show');
-                uploadBtn.disabled = false;
+
+    uploadBtn.onclick = async () => {
+        if (!selectedFile) return;
+
+        const formData = new FormData();
+        formData.append('file', selectedFile);
+        formData.append('job_description', jobDescInput.value);
+
+        uploadBtn.disabled = true;
+        progress.classList.add('show');
+        result.classList.remove('show');
+        error.classList.remove('show');
+
+        try {
+            const response = await fetch('/api/upload', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                let rawText = data.llm_analysis || "";
+                
+                // 1. Remove bracketed citations like [1][2]
+                let clean = rawText.replace(/\[\d+\]/g, '');
+
+                // 2. Remove leading/trailing dashes or stars that act as empty bullets
+                // This looks for a dash at the start of a line that has nothing after it
+                clean = clean.replace(/^\s*[-*]\s*$/gm, '');
+
+                // 3. Convert **Text** to <b>Text</b>
+                clean = clean.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+
+                // 4. Clean up excessive newlines (more than two in a row)
+                clean = clean.replace(/\n{3,}/g, '\n\n').trim();
+
+                // 5. Inject into the div
+                resultData.innerHTML = clean;
+    
+                outputFileName = data.output_file;
+                result.classList.add('show');
+            } else {
+                showError(data.error || 'Processing error');
             }
-        };
+        } catch (err) {
+            showError('Network error: ' + err.message);
+        } finally {
+            progress.classList.remove('show');
+            uploadBtn.disabled = false;
+        }
+    };
 
         function showError(message) {
             error.textContent = message;
@@ -364,19 +836,20 @@
             }
         };
 
-        // Chat functionality
-        const chatMessages = document.getElementById('chatMessages');
-        const chatInput = document.getElementById('chatInput');
-        const chatSendBtn = document.getElementById('chatSendBtn');
-        let conversationHistory = [];
 
-        function addMessage(content, isUser) {
-            const messageDiv = document.createElement('div');
-            messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
-            messageDiv.textContent = content;
-            chatMessages.appendChild(messageDiv);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
+    // Chat functionality
+    const chatMessages = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const chatSendBtn = document.getElementById('chatSendBtn');
+    let conversationHistory = [];
+
+    function addMessage(content, isUser) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${isUser ? 'user' : 'ai'}`;
+        messageDiv.textContent = content;
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
 
         chatSendBtn.onclick = async () => {
             const message = chatInput.value.trim();
@@ -421,6 +894,8 @@
                 chatSendBtn.click();
             }
         });
-    </script>
+</script>
+
+
 </body>
 </html>
