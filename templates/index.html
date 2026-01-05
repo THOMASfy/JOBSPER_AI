@@ -102,7 +102,7 @@ body {
         display: none;
         min-height: 125vh;
         background: linear-gradient(135deg,#F2F0DE 0%, #EDF1F6 40%, #BAD6EB 100%);
-        padding: 0;
+        padding-bottom: 20px;
     }
 
     /* Navigation Bar */
@@ -393,20 +393,20 @@ body {
 
     .primary-btn:disabled { background: #ccc; cursor: not-allowed; }
 
-.progress { margin-top: 20px; display: none; }
-.progress.show { display: block; }
-.progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 10px; overflow: hidden; }
-.progress-fill { height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); width: 100%; animation: loading 2s infinite; }
+    .progress { margin-top: 20px; display: none; }
+    .progress.show { display: block; }
+    .progress-bar { width: 100%; height: 8px; background: #e0e0e0; border-radius: 10px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); width: 100%; animation: loading 2s infinite; }
 
-@keyframes loading { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+    @keyframes loading { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-.result { margin-top: 30px; padding: 20px; background: #f1f3f9; border-radius: 10px; display: none; }
+    .result { margin-top: 30px; padding: 20px; background: #f1f3f9; border-radius: 10px; display: none; }
         
-.result.show { display: block; }
+    .result.show { display: block; }
         
-.result-title { color: #333; font-weight: bold; margin-bottom: 15px; font-size: 1.2em; }
+    .result-title { color: #333; font-weight: bold; margin-bottom: 15px; font-size: 1.2em; }
 
-/* CHANGED: Result Data Styling */
+    /* CHANGED: Result Data Styling */
         
 .result-data {
     background: white; padding: 20px; border-radius: 8px; border-left: 5px solid #667eea;
@@ -439,7 +439,16 @@ body {
         border-radius: 16px;
         padding: 40px;
         min-height: 350px;
+        max-height: 500px;
         margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow-y: auto;
+    }
+
+    .chat-messages:empty::before,
+    .chat-messages.empty {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -477,6 +486,27 @@ body {
 
     .chat-input::placeholder {
         color: #9ca3af;
+    }
+
+    .message {
+        padding: 12px 16px;
+        border-radius: 10px;
+        max-width: 80%;
+        word-wrap: break-word;
+        line-height: 1.5;
+    }
+
+    .message.user {
+        align-self: flex-end;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+    }
+
+    .message.ai {
+        align-self: flex-start;
+        background: white;
+        color: #333;
+        border: 1px solid #e0e0e0;
     }
 
     .send-btn {
@@ -650,7 +680,7 @@ body {
                     <div class="result" id="result">
                         <div class="result-title">AI Optimization Report</div>
                         <div class="result-data" id="resultData"></div>
-                        <button class="btn download-btn" id="downloadBtn">Download Professional Template</button>
+                        <button class="primary-btn download-btn" id="downloadBtn">Download Professional Template</button>
                     </div>
                 </div>
 
@@ -666,11 +696,11 @@ body {
                 <p class="page-subtitle">Get personalized career advice and tips</p>
 
                 <div class="chat-messages" id="chatMessages" >
-                    <p class="chat-placeholder">Start a conversation with our AI assistant...</p>
+                    
                 </div>
                 
                 <div class="chat-input-container">
-                    <input type="text" class="chat-input" id="chatInput" placeholder="Type your question here...">
+                    <textarea class="chat-input" id="chatInput" placeholder="Type your question here..." rows="2"></textarea>
                     <button class="send-btn" id="chatSendBtn" >Send</button>
                 </div>
             </div>
