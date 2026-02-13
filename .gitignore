@@ -4,18 +4,27 @@ __pycache__/
 *$py.class
 *.so
 .Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
 venv/
-env/
 ENV/
+env/
 .venv
-
-# Flask
-instance/
-.webassets-cache
-
-# Uploads and Output
-uploads/
-output/
 
 # IDE
 .vscode/
@@ -24,6 +33,17 @@ output/
 *.swo
 *~
 
+# Environment variables
+api.env
+.env
+.env.local
+
+# Uploads and Outputs
+uploads/*
+!uploads/.gitkeep
+output/*
+!output/.gitkeep
+
 # OS
 .DS_Store
 Thumbs.db
@@ -31,4 +51,5 @@ Thumbs.db
 # Logs
 *.log
 
-api.env 
+# Session files
+*.session

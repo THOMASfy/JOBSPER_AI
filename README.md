@@ -1,320 +1,240 @@
-# Resume Template Generator
+# 🚀 Jobsper AI - 智能职业助手平台
 
-A web application that automatically analyzes uploaded resumes and generates professional, standardized resume templates. Users can upload their resumes in various formats (PDF, DOC, DOCX, TXT), and the system will extract structured information and create a well-formatted template.
+一个基于 Flask 和 AI 的智能职业助手平台，提供简历优化、AI 聊天助手和模拟面试等功能。
 
-## Features
+## ✨ 功能特性
 
-- **Multi-format Support**: Accepts PDF, Word documents (DOC, DOCX), and plain text files
-- **Intelligent Parsing**: Automatically extracts key resume sections including:
-  - Personal information (name, contact details, social profiles)
-  - Professional summary
-  - Work experience
-  - Education background
-  - Skills and technical competencies
-  - Projects and portfolio items
-  - Certifications
-  - Languages
-  - Awards and honors
-- **Template Generation**: Creates professional Word document templates with consistent formatting
-- **Web Interface**: User-friendly drag-and-drop upload interface
-- **RESTful API**: Backend API for easy integration with other systems
+### 1. 📄 简历优化
+- 上传简历文件（支持 PDF、DOC、DOCX、TXT 格式）
+- AI 分析简历与职位描述的匹配度
+- 提供关键词差距分析、技能差距分析和改进建议
+- 生成专业的简历模板文档
 
-## Technology Stack
+### 2. 💬 AI 聊天助手
+- 智能对话系统，基于您的简历内容提供个性化建议
+- 支持职业发展、简历优化、求职策略等问题的咨询
+- 上下文感知，能够理解您的简历信息
 
-### Backend
-- **Flask**: Python web framework for API endpoints
-- **python-docx**: Word document generation
-- **PyPDF2 & pdfplumber**: PDF text extraction
-- **python-dateutil**: Date parsing utilities
+### 3. 🎯 模拟面试
+- AI 面试官生成 LeetCode 风格的算法题目
+- 支持多种编程语言（Python、Java、JavaScript、C++、C、C#、Go、Rust、Swift、Kotlin）
+- 可选择难度级别（简单、中等、困难）
+- 提供完整的题目描述、示例、约束条件和提示
 
-### Frontend
-- **HTML5/CSS3**: Modern, responsive user interface
-- **Vanilla JavaScript**: Client-side file handling and API communication
+### 4. 🔐 用户系统
+- 用户登录系统（First Name、Email、Phone Number）
+- 会话管理，保护用户隐私
+- 个性化用户体验
 
-## Project Structure
+## 🛠️ 技术栈
+
+- **后端框架**: Flask 3.0.0
+- **AI 服务**: Perplexity AI (Sonar Pro)
+- **文档处理**: python-docx, PyPDF2, pdfplumber
+- **前端**: HTML5, CSS3, JavaScript (原生)
+- **会话管理**: Flask Session
+
+## 📋 环境要求
+
+- Python 3.7+
+- pip 包管理器
+
+## 🚀 安装步骤
+
+### 1. 克隆项目
+
+```bash
+git clone <repository-url>
+cd Jobsper_AI
+```
+
+### 2. 安装依赖
+
+```bash
+pip install -r requirements.txt
+```
+
+**验证安装**（可选）：
+```bash
+python check_dependencies.py
+```
+
+这将检查所有必需的依赖是否已正确安装。
+
+### 3. 配置 API 密钥
+
+创建 `api.env` 文件（如果还没有），并添加您的 Perplexity API 密钥：
+
+```env
+PERPLEXITY_API=your_perplexity_api_key_here
+```
+
+**获取 API 密钥**：
+1. 访问 [Perplexity AI](https://www.perplexity.ai/)
+2. 注册账号并获取 API 密钥
+3. 将密钥添加到 `api.env` 文件中
+
+### 4. 创建必要的文件夹
+
+程序会自动创建以下文件夹（如果不存在）：
+- `uploads/` - 存储上传的简历文件
+- `output/` - 存储生成的简历模板
+
+## 🎮 使用方法
+
+### 启动服务器
+
+**方法一：使用 Python 命令**
+```bash
+python app.py
+```
+
+**方法二：使用启动脚本（Windows）**
+- **PowerShell**: 双击 `start_server.ps1` 或在 PowerShell 中运行：
+  ```powershell
+  .\start_server.ps1
+  ```
+- **批处理文件**: 双击 `start_server.bat` 或在命令提示符中运行：
+  ```cmd
+  start_server.bat
+  ```
+
+服务器将在 `http://127.0.0.1:5000` 启动。
+
+### 使用流程
+
+1. **登录**
+   - 访问 `http://127.0.0.1:5000`
+   - 填写 First Name、Email 和 Phone Number
+   - 点击"登录"按钮
+
+2. **简历优化**
+   - 切换到"📄 简历优化"标签页
+   - 粘贴职位描述
+   - 上传简历文件
+   - 点击"分析并优化简历"
+   - 查看 AI 分析报告并下载优化后的简历模板
+
+3. **AI 聊天**
+   - 切换到"💬 AI 聊天助手"标签页
+   - 输入您的问题
+   - AI 助手会根据您的简历内容提供个性化回答
+
+4. **模拟面试**
+   - 切换到"🎯 模拟面试"标签页
+   - 选择编程语言和难度级别
+   - 点击"生成面试题目"
+   - 查看 AI 生成的 LeetCode 风格算法题目
+
+## 📁 项目结构
 
 ```
 Jobsper_AI/
-├── app.py                 # Main Flask application
-├── resume_parser.py       # Resume parsing and extraction logic
-├── resume_generator.py    # Template generation engine
-├── requirements.txt       # Python dependencies
-├── templates/
-│   └── index.html        # Web interface
-├── uploads/              # Temporary storage for uploaded files
-└── output/               # Generated resume templates
+├── app.py                 # Flask 主应用文件
+├── llm.py                 # AI 功能模块（简历分析、聊天、面试题目生成）
+├── resume_parser.py       # 简历解析模块
+├── resume_generator.py    # 简历生成模块
+├── requirements.txt       # Python 依赖列表
+├── api.env               # API 密钥配置文件（需要自行创建）
+├── README.md             # 项目说明文档
+├── .gitignore           # Git 忽略文件配置
+├── start_server.bat      # Windows 批处理启动脚本
+├── start_server.ps1      # PowerShell 启动脚本
+├── check_dependencies.py # 依赖检查脚本
+├── templates/            # HTML 模板文件夹
+│   ├── login.html        # 登录页面
+│   └── dashboard.html    # 主页面（Dashboard）
+├── uploads/              # 上传文件存储目录（自动创建）
+└── output/              # 输出文件存储目录（自动创建）
 ```
 
-## Installation
+## 🔧 API 端点
 
-### Prerequisites
-- Python 3.7 or higher
-- pip (Python package manager)
+### 用户相关
+- `GET /` - 首页（自动重定向到登录或 Dashboard）
+- `GET /login` - 登录页面
+- `POST /api/login` - 登录 API
+- `GET /logout` - 退出登录
+- `GET /api/user` - 获取当前用户信息
 
-### Setup Steps
+### 简历相关
+- `GET /dashboard` - 主页面（需要登录）
+- `POST /api/upload` - 上传并分析简历（需要登录）
+- `GET /api/download/<filename>` - 下载生成的简历模板（需要登录）
 
-1. **Clone or navigate to the project directory**
-   ```bash
-   cd Jobsper_AI
-   ```
+### AI 功能
+- `POST /api/chat` - AI 聊天 API（需要登录）
+- `POST /api/interview/question` - 生成面试题目（需要登录）
 
-2. **Create a virtual environment (recommended)**
-   ```bash
-   python -m venv venv
-   
-   # On Windows
-   venv\Scripts\activate
-   
-   # On macOS/Linux
-   source venv/bin/activate
-   ```
+## ⚙️ 配置说明
 
-3. **Install dependencies**
-   ```bash
-   pip install -r requirements.txt
-   ```
+### 文件上传限制
+- 最大文件大小：16MB
+- 支持的文件格式：PDF、DOC、DOCX、TXT
 
-4. **Run the application**
-   ```bash
-   python app.py
-   ```
+### API 超时设置
+- 默认超时时间：300 秒（5 分钟）
+- 可根据网络情况调整
 
-5. **Access the web interface**
-   Open your browser and navigate to: `http://localhost:5000`
+## 🐛 常见问题
 
-## Usage
-
-### Web Interface
-
-1. **Upload Resume**
-   - Click the upload area or drag and drop your resume file
-   - Supported formats: PDF, DOC, DOCX, TXT
-   - Maximum file size: 16MB
-
-2. **Generate Template**
-   - Click the "Generate Template" button
-   - Wait for the system to process your resume
-
-3. **Review & Download**
-   - View the extracted resume data in JSON format
-   - Download the generated Word document template
-
-### API Endpoints
-
-#### Upload and Process Resume
+### 1. ModuleNotFoundError: No module named 'flask_cors'
+**解决方案**：
+```bash
+pip install flask-cors
 ```
-POST /api/upload
-Content-Type: multipart/form-data
-
-Request:
-- file: Resume file (PDF, DOC, DOCX, or TXT)
-
-Response:
-{
-  "success": true,
-  "resume_data": {
-    "personal_info": {...},
-    "education": [...],
-    "work_experience": [...],
-    "skills": [...],
-    ...
-  },
-  "output_file": "resume_template_20240101_120000.docx"
-}
+或重新安装所有依赖：
+```bash
+pip install -r requirements.txt
 ```
 
-#### Download Generated Template
-```
-GET /api/download/<filename>
+### 2. API Key not found
+**解决方案**：
+- 确保已创建 `api.env` 文件
+- 检查文件中是否包含 `PERPLEXITY_API=your_key_here`
+- 确保 API 密钥有效
 
-Response: Word document file download
-```
+### 3. 上传文件失败
+**解决方案**：
+- 检查文件大小是否超过 16MB
+- 确保文件格式为 PDF、DOC、DOCX 或 TXT
+- 检查 `uploads/` 文件夹权限
 
-## Resume Data Structure
+### 4. API 请求超时
+**解决方案**：
+- 检查网络连接
+- 尝试减少简历文本长度
+- 检查 Perplexity API 服务状态
 
-The parser extracts the following information:
+## 📝 开发说明
 
-### Personal Information
-- Name
-- Email address
-- Phone number
-- Physical address
-- LinkedIn profile
-- GitHub profile
-- Personal website
+### 添加新功能
+1. 在 `app.py` 中添加新的路由
+2. 如需 AI 功能，在 `llm.py` 中添加相应函数
+3. 更新前端模板（`templates/dashboard.html`）
 
-### Professional Summary
-- Career objective or professional summary text
+### 修改样式
+- 所有样式都在 HTML 文件的 `<style>` 标签中
+- 使用 CSS 变量可以方便地修改主题颜色
+- 当前主题色：`#667eea` (主色) 和 `#764ba2` (渐变色)
 
-### Work Experience
-- Company name
-- Job title/position
-- Employment period
-- Location
-- Job description and responsibilities
+### 依赖管理
+- 所有 Python 依赖都在 `requirements.txt` 中
+- 添加新依赖后，运行 `pip freeze > requirements.txt` 更新文件
+- 安装依赖：`pip install -r requirements.txt`
 
-### Education
-- Institution name
-- Degree type
-- Major/field of study
-- Graduation period
-- GPA (if available)
+## 📄 许可证
 
-### Skills
-- Technical skills
-- Programming languages
-- Tools and technologies
-- Soft skills
+本项目仅供学习和个人使用。
 
-### Projects
-- Project name
-- Description
-- Technologies used
-- Time period
+## 🤝 贡献
 
-### Certifications
-- Certification name
-- Issuing organization
-- Date obtained
+欢迎提交 Issue 和 Pull Request！
 
-### Languages
-- Language proficiency levels
+## 📧 联系方式
 
-### Awards & Honors
-- Award name
-- Date received
+如有问题或建议，请通过 Issue 反馈。
 
-## Configuration
+---
 
-### File Upload Settings
-Edit `app.py` to modify:
-- `MAX_CONTENT_LENGTH`: Maximum file size (default: 16MB)
-- `ALLOWED_EXTENSIONS`: Supported file types
-- `UPLOAD_FOLDER`: Directory for uploaded files
-- `OUTPUT_FOLDER`: Directory for generated templates
-
-### Parsing Customization
-Modify `resume_parser.py` to:
-- Adjust extraction patterns
-- Add custom field recognition
-- Improve accuracy for specific resume formats
-
-### Template Styling
-Edit `resume_generator.py` to customize:
-- Font styles and sizes
-- Color schemes
-- Section ordering
-- Layout preferences
-
-## Limitations & Future Enhancements
-
-### Current Limitations
-- Parsing accuracy depends on resume format consistency
-- Complex layouts may require manual review
-- Image-based PDFs may not extract text properly
-
-### Planned Enhancements
-- [ ] Support for more file formats (RTF, ODT)
-- [ ] Multiple template styles/themes
-- [ ] PDF output option
-- [ ] Resume validation and completeness scoring
-- [ ] ATS (Applicant Tracking System) optimization suggestions
-- [x] Multi-language support (English & Chinese)
-- [ ] Batch processing capability
-- [ ] User authentication and resume storage
-- [ ] Integration with job boards and ATS systems
-
-## Development Notes for Web Page Implementation
-
-### Frontend Integration Points
-
-1. **File Upload Component**
-   - The upload area uses standard HTML5 file input
-   - Drag-and-drop functionality is implemented with JavaScript
-   - File validation happens client-side before upload
-
-2. **API Communication**
-   - Uses Fetch API for HTTP requests
-   - Handles file uploads via FormData
-   - Error handling with user-friendly messages
-
-3. **UI/UX Considerations**
-   - Responsive design works on mobile and desktop
-   - Loading states with progress indicators
-   - Clear visual feedback for all actions
-
-### Backend Integration Points
-
-1. **Flask Routes**
-   - `/`: Serves the main HTML interface
-   - `/api/upload`: Handles file upload and processing
-   - `/api/download/<filename>`: Serves generated files
-
-2. **Error Handling**
-   - Returns JSON error responses with descriptive messages
-   - Handles file type and size validation
-   - Graceful error recovery
-
-3. **File Management**
-   - Uploaded files stored temporarily in `uploads/` folder
-   - Generated templates saved in `output/` folder
-   - Consider implementing cleanup for old files in production
-
-### Production Deployment Considerations
-
-1. **Security**
-   - Implement file type validation on server-side
-   - Add file size limits
-   - Sanitize filenames
-   - Consider virus scanning for uploaded files
-   - Add rate limiting to prevent abuse
-
-2. **Performance**
-   - Implement file caching
-   - Add background job processing for large files
-   - Consider using Celery for async processing
-   - Optimize PDF parsing for large documents
-
-3. **Scalability**
-   - Use cloud storage (S3, Azure Blob) for file storage
-   - Implement database for resume metadata
-   - Add user session management
-   - Consider microservices architecture for scaling
-
-4. **Monitoring**
-   - Add logging for debugging
-   - Implement error tracking (Sentry, etc.)
-   - Monitor API response times
-   - Track usage metrics
-
-## Troubleshooting
-
-### Common Issues
-
-1. **File upload fails**
-   - Check file size (must be < 16MB)
-   - Verify file format is supported
-   - Ensure uploads/ directory has write permissions
-
-2. **Parsing returns empty data**
-   - Resume may have complex formatting
-   - Try converting to plain text first
-   - Check if PDF is image-based (OCR may be needed)
-
-3. **Generated template looks incorrect**
-   - Review extracted data in JSON output
-   - Manually adjust parser patterns if needed
-   - Check Word document formatting settings
-
-## License
-
-This project is provided as-is for demonstration purposes.
-
-## Contributing
-
-For web page development, please refer to the integration points mentioned above. The backend API is ready for frontend integration, and the current HTML interface can serve as a reference implementation.
-
-## Contact & Support
-
-For questions or issues related to web page development, please refer to the code comments in `app.py`, `resume_parser.py`, and `resume_generator.py` for detailed implementation notes.
-
+**注意**：使用本平台时，请确保您的 API 密钥安全，不要将 `api.env` 文件提交到公共代码仓库。

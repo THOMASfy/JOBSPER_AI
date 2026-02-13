@@ -124,3 +124,69 @@ def chat_with_ai(message, conversation_history=None, resume_data=None, resume_te
             raise Exception("API request timeout. Please check your network connection and try again later.")
         else:
             raise Exception(f"API request failed: {error_msg}")
+
+def generate_interview_question(language, difficulty='medium'):
+    """Generate LeetCode-style interview question for a specific programming language"""
+    api_key = os.getenv("PERPLEXITY_API")
+    if not api_key:
+        raise ValueError("API Key not found! Ensure PERPLEXITY_API is set in your api.env file.")
+
+    # Create client with timeout settings
+    client = OpenAI(
+        api_key=api_key,
+        base_url="https://api.perplexity.ai",
+        timeout=300.0
+    )
+
+    # Build prompt for generating interview question
+    prompt = f"""Generate a LeetCode-style algorithm interview question suitable for {language} programming language.
+    
+Difficulty Level: {difficulty}
+
+Requirements:
+1. The question should be similar to real LeetCode problems
+2. Include a clear problem description
+3. Provide example inputs and expected outputs
+4. Include constraints/requirements
+5. The problem should be solvable using {language}
+6. Format the response in Markdown with clear sections
+
+Please format the response as follows:
+
+**题目 (Problem)**
+[Problem description]
+
+**示例 (Examples)**
+Input: [example input]
+Output: [example output]
+Explanation: [brief explanation]
+
+**约束条件 (Constraints)**
+[List constraints]
+
+**提示 (Hints)**
+[Optional hints for solving]
+
+Generate a {difficulty} level problem that tests algorithmic thinking and {language} programming skills."""
+
+    try:
+        response = client.chat.completions.create(
+            model="sonar-pro",
+            messages=[
+                {
+                    "role": "system",
+                    "content": "You are an expert technical interviewer specializing in algorithm and data structure questions. Generate realistic LeetCode-style problems. Respond in Chinese (Simplified) for better user experience."
+                },
+                {"role": "user", "content": prompt}
+            ],
+            max_tokens=2048,
+            stream=False,
+            timeout=300.0
+        )
+        return response.choices[0].message.content
+    except Exception as e:
+        error_msg = str(e)
+        if "timeout" in error_msg.lower() or "timed out" in error_msg.lower():
+            raise Exception("API请求超时，请检查网络连接后重试。")
+        else:
+            raise Exception(f"API请求失败: {error_msg}")
