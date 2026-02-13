@@ -153,18 +153,18 @@ Requirements:
 
 Please format the response as follows:
 
-**题目 (Problem)**
+**Problem**
 [Problem description]
 
-**示例 (Examples)**
+**Examples**
 Input: [example input]
 Output: [example output]
 Explanation: [brief explanation]
 
-**约束条件 (Constraints)**
+**Constraints**
 [List constraints]
 
-**提示 (Hints)**
+**Hints**
 [Optional hints for solving]
 
 Generate a {difficulty} level problem that tests algorithmic thinking and {language} programming skills."""
@@ -175,7 +175,7 @@ Generate a {difficulty} level problem that tests algorithmic thinking and {langu
             messages=[
                 {
                     "role": "system",
-                    "content": "You are an expert technical interviewer specializing in algorithm and data structure questions. Generate realistic LeetCode-style problems. Respond in Chinese (Simplified) for better user experience."
+                    "content": "You are an expert technical interviewer specializing in algorithm and data structure questions. Generate realistic LeetCode-style problems. Respond in English."
                 },
                 {"role": "user", "content": prompt}
             ],
@@ -187,6 +187,6 @@ Generate a {difficulty} level problem that tests algorithmic thinking and {langu
     except Exception as e:
         error_msg = str(e)
         if "timeout" in error_msg.lower() or "timed out" in error_msg.lower():
-            raise Exception("API请求超时，请检查网络连接后重试。")
+            raise Exception("API request timeout. Please check your network connection and try again.")
         else:
-            raise Exception(f"API请求失败: {error_msg}")
+            raise Exception(f"API request failed: {error_msg}")

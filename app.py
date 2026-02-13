@@ -9,6 +9,7 @@ from functools import wraps
 from resume_parser import ResumeParser
 from resume_generator import ResumeGenerator
 from llm import analyze_resume, chat_with_ai, generate_interview_question  # Import chat function
+from ats_matcher import ATSMatcher
 
 app = Flask(__name__)
 app.secret_key = os.urandom(24)  # Secret key for session management
@@ -61,13 +62,13 @@ def api_login():
         phone = data.get('phone', '').strip()
         
         if not firstName or not email or not phone:
-            return jsonify({'error': '请填写所有字段'}), 400
+            return jsonify({'error': 'Please fill in all fields'}), 400
         
-        # 简单的邮箱格式验证
+        # Simple email format validation
         if '@' not in email or '.' not in email:
-            return jsonify({'error': '请输入有效的邮箱地址'}), 400
+            return jsonify({'error': 'Please enter a valid email address'}), 400
         
-        # 存储用户信息到session
+        # Store user information in session
         session['user'] = {
             'firstName': firstName,
             'email': email,
@@ -76,7 +77,7 @@ def api_login():
         
         return jsonify({
             'success': True,
-            'message': '登录成功'
+            'message': 'Login successful'
         }), 200
         
     except Exception as e:
@@ -192,21 +193,68 @@ def get_user():
 @app.route('/api/interview/question', methods=['POST'])
 @login_required
 def generate_question():
-    """Generate LeetCode interview question based on programming language"""
+    """Redirect to LeetCode interview practice page"""
     try:
         data = request.get_json()
         language = data.get('language', '').strip()
         difficulty = data.get('difficulty', 'medium').strip()
         
         if not language:
-            return jsonify({'error': '请选择编程语言'}), 400
+            return jsonify({'error': 'Please select a programming language'}), 400
         
-        # Generate interview question
-        question = generate_interview_question(language, difficulty)
+        # Return LeetCode interview practice page URL
+        leetcode_url = 'https://leetcode.com/interview/'
         
         return jsonify({
             'success': True,
-            'question': question
+            'redirect_url': leetcode_url
+        }), 200
+        
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+@app.route('/api/ats/match', methods=['POST'])
+@login_required
+def ats_match():
+    """ATS Job Matching Score API endpoint"""
+    try:
+        resume_data = None
+        
+        # Check if file is uploaded
+        if 'file' in request.files:
+            file = request.files['file']
+            if file and file.filename != '' and allowed_file(file.filename):
+                filename = secure_filename(file.filename)
+                filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+                file.save(filepath)
+                
+                # Parse resume
+                parser = ResumeParser()
+                resume_data = parser.parse(filepath)
+        
+        # If no file, try to get resume data from session
+        if not resume_data:
+            resume_data = session.get('resume_data', None)
+            if not resume_data:
+                return jsonify({'error': 'Please upload a resume first or use the Resume Optimizer feature'}), 400
+        
+        # Get job description
+        if request.is_json:
+            data = request.get_json()
+            job_description = data.get('job_description', '').strip()
+        else:
+            job_description = request.form.get('job_description', '').strip()
+        
+        if not job_description:
+            return jsonify({'error': 'Please provide a job description'}), 400
+        
+        # Calculate ATS match score
+        matcher = ATSMatcher()
+        match_result = matcher.calculate_match_score(resume_data, job_description)
+        
+        return jsonify({
+            'success': True,
+            'match_result': match_result
         }), 200
         
     except Exception as e:
